@@ -47,13 +47,22 @@ Working drawings with dimensions, tolerances, notes and title blocks, plus explo
 | [Dispenser base, DWG 141-01](drawings/141-01-dispenser-base.png) | [Dispenser top, DWG 141-02](drawings/141-02-dispenser-top.png) |
 | [Pump holder, DWG 141-03](drawings/141-03-peristaltic-pump-holder.png) | [Spindexer, DWG 141-04](drawings/141-04-spindexer.png) |
 
+## Electronics and firmware
+
+- [`electronics/wiring_diagram.png`](electronics/wiring_diagram.png): wiring diagram built in Fritzing with 11 components and two power supplies: Arduino Mega with a motor shield, servo, OLED, start and emergency stop buttons, DC motor and submersible pump, diaphragm and peristaltic pumps, TDS and pH probes and a water level sensor.
+- [`firmware/hydro_doser.ino`](firmware/hydro_doser.ino): Arduino sketch that runs the dosing cycle. It reads TDS and pH with two point calibration saved in EEPROM, doses with the servo or the peristaltic pump only when a reading is out of band, stops every actuator on an emergency stop, enforces a level sensor overflow limit, logs the rise per dose against the 390 ppm target and shows status on the OLED.
+
+## Dosing model
+
+[`model/Hydroponic_Doser_Master_Model.xlsx`](model/Hydroponic_Doser_Master_Model.xlsx) is the 12 sheet workbook behind the dispenser sizing: inputs, calibration, hole sizing solver, mechanics, a comparison of ten candidate holes, a thickness sweep, an error budget, a Monte Carlo run, pH and pump correction, control loop timing and method notes.
+
 ## Full design report
 
 [`report/Design_Report_redacted.pdf`](report/Design_Report_redacted.pdf) is the complete 31 page report: overall description, a description of every printed part with size, quantity, mass and drawing number, the mass table (92.8 g total for all designed parts), the master and dispenser exploded views, and 19 working drawings. Names and student numbers were removed, so some owner fields are blank. Pages are images, so the text is not searchable.
 
 ## Tools
 
-Fusion 360 (modeling, assemblies, drawings, simulation), Excel (dosing model, error budget, Monte Carlo), PrusaSlicer, Arduino Mega, 3D printing in PLA.
+Fusion 360 (modeling, assemblies, drawings, simulation), Excel (dosing model, error budget, Monte Carlo), Fritzing (wiring), Arduino C++ (firmware), PrusaSlicer, 3D printing in PLA.
 
 ## Notes
 
