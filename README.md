@@ -47,6 +47,15 @@ Working drawings with dimensions, tolerances, notes and title blocks, plus explo
 | [Dispenser base, DWG 141-01](drawings/141-01-dispenser-base.png) | [Dispenser top, DWG 141-02](drawings/141-02-dispenser-top.png) |
 | [Pump holder, DWG 141-03](drawings/141-03-peristaltic-pump-holder.png) | [Spindexer, DWG 141-04](drawings/141-04-spindexer.png) |
 
+## 3D print files
+
+Ready to slice 3MF files for the four printed parts of the dispenser, in PLA. Open them in PrusaSlicer, Bambu Studio or Fusion 360.
+
+- [`cad/print_files/141_DispenserBase.3mf`](cad/print_files/141_DispenserBase.3mf)
+- [`cad/print_files/141_DispenserTop.3mf`](cad/print_files/141_DispenserTop.3mf)
+- [`cad/print_files/141_PeristalticPumpHolder.3mf`](cad/print_files/141_PeristalticPumpHolder.3mf)
+- [`cad/print_files/141_Spindexer.3mf`](cad/print_files/141_Spindexer.3mf)
+
 ## Electronics and firmware
 
 - [`electronics/wiring_diagram.png`](electronics/wiring_diagram.png): wiring diagram built in Fritzing with 11 components and two power supplies: Arduino Mega with a motor shield, servo, OLED, start and emergency stop buttons, DC motor and submersible pump, diaphragm and peristaltic pumps, TDS and pH probes and a water level sensor.
