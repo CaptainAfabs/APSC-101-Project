@@ -1,0 +1,60 @@
+# Automated Hydroponic Nutrient Dosing System
+
+A first year engineering design project: a six person team designed, modelled and 3D printed an automated hydroponic system that keeps a reservoir in range for pH and nutrient concentration without human intervention. This repository shows my part of the work, the single nutrient dispenser, the peristaltic pump holder and the integrated master assembly.
+
+![Master assembly](renders/iso_MasterAssembly.png)
+
+## What the system does
+
+An Arduino Mega reads a pH probe, a TDS probe and a non contact liquid level sensor. When a reading is out of range, the system doses only what is needed.
+
+- **Nutrient dosing:** a single servo dispenser releases nutrient resin capsules one at a time through a rotating spindexer.
+- **pH adjustment:** a peristaltic pump meters pH solution through tube clips.
+- **Mixing:** a submersible pump and stir bar mix the reservoir, and a diaphragm pump moves liquid.
+- **Interface and safety:** an OLED display shows status, and an emergency stop is built into its stand.
+
+Everything mounts on a perforated acrylic base with two vertical acrylic panels and a raised shelf. Every printed part is PLA (1.24 g/cm3) and follows the pegboard hole pattern, so any part can be moved or replaced without redesigning the others.
+
+## My contribution
+
+| Part | Drawing | Overall size (mm) | Mass (g) | Mass reduction |
+|---|---|---|---|---|
+| Dispenser base | DWG 141-01 | 103.8 x 35.0 x 18.0 | 12.6 | Removed as much of the circle as possible so only a half circle remains, and added fillets to thin the walls |
+| Dispenser top | DWG 141-02 | 28.3 x 29.5 x 51.0 | 6.4 | Hollowed out the side behind the wall |
+| Peristaltic pump holder | DWG 141-03 | 5.4 x 55.0 x 33.0 | 3.5 | Added cuts and holes wherever material is not needed to hold the pump |
+| Spindexer | DWG 141-04 | 26.0 x 26.0 x 40.4 | 7.4 | Hollowed out the center spline |
+
+I also integrated all of the team's printed parts into one master assembly, prepared the part files for printing, checked the print volume in the slicer, and produced the exploded views and working drawings.
+
+![Dispenser base](renders/iso_DispenserBase.png)
+![Spindexer](renders/iso_Spindexer.png)
+
+## Engineering decisions
+
+- **Concept selection:** I compared a linear dispenser, the spindexer and a pump filled option in a decision matrix. The spindexer scored 15 against 14 for each alternative, so I modelled that one.
+- **Modeling drove the geometry:** a spreadsheet model sized the dispenser hole to raise nutrient concentration by about 390 ppm in two doses, and an error budget showed that calibration, not equation detail, was the main source of uncertainty. A Monte Carlo run tested the target against that uncertainty.
+- **Draft angle from the model:** clumped nutrient could jam the bore, so the spindexer bore tapers from 3.95 to 4.85 mm over 10 mm, about 2.6 degrees per side.
+- **Simulation checks:** static stress, buckling and harmonic studies on the dispenser in Fusion 360 found no issues.
+- **Print budget:** the full printed set came to 48,477 mm3 in the slicer, under the 60,000 mm3 limit set for the project.
+
+## Drawings
+
+Working drawings with dimensions, tolerances, notes and title blocks, plus exploded views with balloons. Personal names were removed from the title blocks.
+
+| | |
+|---|---|
+| [Master assembly, exploded view (A0)](drawings/141-master-exploded-view.png) | [Dispenser assembly, exploded view](drawings/141-05-dispenser-exploded-view.png) |
+| [Dispenser base, DWG 141-01](drawings/141-01-dispenser-base.png) | [Dispenser top, DWG 141-02](drawings/141-02-dispenser-top.png) |
+| [Pump holder, DWG 141-03](drawings/141-03-peristaltic-pump-holder.png) | [Spindexer, DWG 141-04](drawings/141-04-spindexer.png) |
+
+## Full design report
+
+[`report/Design_Report_redacted.pdf`](report/Design_Report_redacted.pdf) is the complete 31 page report: overall description, a description of every printed part with size, quantity, mass and drawing number, the mass table (92.8 g total for all designed parts), the master and dispenser exploded views, and 19 working drawings. Names and student numbers were removed, so some owner fields are blank. Pages are images, so the text is not searchable.
+
+## Tools
+
+Fusion 360 (modeling, assemblies, drawings, simulation), Excel (dosing model, error budget, Monte Carlo), PrusaSlicer, Arduino Mega, 3D printing in PLA.
+
+## Notes
+
+Masses are calculated from the CAD models assuming solid PLA, not measured from prints. The dosing model still ran on estimated inputs, with calibration tests planned to replace them. This is a course project, shared for portfolio purposes only.
