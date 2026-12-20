@@ -47,6 +47,10 @@ Working drawings with dimensions, tolerances, notes and title blocks, plus explo
 | [Dispenser base, DWG 141-01](drawings/141-01-dispenser-base.png) | [Dispenser top, DWG 141-02](drawings/141-02-dispenser-top.png) |
 | [Pump holder, DWG 141-03](drawings/141-03-peristaltic-pump-holder.png) | [Spindexer, DWG 141-04](drawings/141-04-spindexer.png) |
 
+## Fusion 360 assembly
+
+[`cad/141_Hydroponic_Dosing_Assembly.f3z`](cad/141_Hydroponic_Dosing_Assembly.f3z) is the full Fusion 360 assembly of the dosing system, with the dispenser, pumps, sensors, electronics, gear box and frame. Download it and open it in Fusion 360 with File, Open, Open from my computer. Personal details and component names tied to people have been removed.
+
 ## 3D print files
 
 Ready to slice 3MF files for the four printed parts of the dispenser, in PLA. Open them in PrusaSlicer, Bambu Studio or Fusion 360.
