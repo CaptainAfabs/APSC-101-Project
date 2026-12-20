@@ -4,6 +4,12 @@ A first year engineering design project: a six person team designed, modelled an
 
 ![Master assembly](renders/iso_MasterAssembly.png)
 
+## Working prototype
+
+[![Prototype demo](media/prototype_demo.gif)](media/prototype_demo.mp4)
+
+Click the animation for the full one minute demo ([`media/prototype_demo.mp4`](media/prototype_demo.mp4)). It shows the built system running a dosing cycle: the OLED reports cycle state, TDS and pH against their target bands, the spindexer releases a resin capsule into the reservoir, the stir bar mixes it in, and the peristaltic pump and mixing jar work alongside the acrylic frame.
+
 ## What the system does
 
 An Arduino Mega reads a pH probe, a TDS probe and a non contact liquid level sensor. When a reading is out of range, the system doses only what is needed.
@@ -60,6 +66,22 @@ Ready to slice 3MF files for the four printed parts of the dispenser, in PLA. Op
 - [`cad/print_files/141_PeristalticPumpHolder.3mf`](cad/print_files/141_PeristalticPumpHolder.3mf)
 - [`cad/print_files/141_Spindexer.3mf`](cad/print_files/141_Spindexer.3mf)
 
+The slicer profile used for the prints (Prusa MK3S, 0.4 mm nozzle, PLA) is [`print_settings/MK3_PLA_profile.ini`](print_settings/MK3_PLA_profile.ini).
+
+## Components
+
+Printed parts (PLA) are in `cad/print_files/`. The assembly also uses these purchased and library components:
+
+| Group | Components |
+|---|---|
+| Controller and electronics | Arduino Mega 2560, Adafruit Motor Shield V2, breadboard, 0.96 inch OLED, start and emergency stop buttons |
+| Actuators | SG90 micro servo, DC motor, diaphragm pump, peristaltic pump, submersible centrifugal pump |
+| Sensors | pH probe, TDS probe, non contact liquid level sensor |
+| Structure | Perforated acrylic base, vertical panels and shelves, L brackets, 4 40 standoffs, bushing and dowel shaft |
+| Mixing | Spur gears (10 and 30 teeth), worm gear, gear box, stir bar, magnet holder |
+| Hardware | M2.5, M3 and M4 socket head cap screws, M3 hex nuts |
+| Containers | Reservoir containers and funnel |
+
 ## Electronics and firmware
 
 - [`electronics/wiring_diagram.png`](electronics/wiring_diagram.png): wiring diagram built in Fritzing with 11 components and two power supplies: Arduino Mega with a motor shield, servo, OLED, start and emergency stop buttons, DC motor and submersible pump, diaphragm and peristaltic pumps, TDS and pH probes and a water level sensor.
@@ -80,3 +102,7 @@ Fusion 360 (modeling, assemblies, drawings, simulation), Excel (dosing model, er
 ## Notes
 
 Masses are calculated from the CAD models assuming solid PLA, not measured from prints. The dosing model still ran on estimated inputs, with calibration tests planned to replace them. This is a course project, shared for portfolio purposes only.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE).
