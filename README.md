@@ -101,7 +101,7 @@ Fusion 360 (modeling, assemblies, drawings, simulation), Excel (dosing model, er
 
 ## Notes
 
-Masses are calculated from the CAD models assuming solid PLA, not measured from prints. The dosing model still ran on estimated inputs, with calibration tests planned to replace them. This is a course project, shared for portfolio purposes only.
+Masses are calculated from the CAD models assuming solid PLA, not measured from prints. The dosing model still ran on estimated inputs, with calibration tests planned to replace them. This is a course project, shared as a portfolio piece.
 
 ## License
 
