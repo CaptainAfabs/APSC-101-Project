@@ -2,6 +2,8 @@
 
 A first year engineering design project: a six person team designed, modelled and 3D printed an automated hydroponic system that keeps a reservoir in range for pH and nutrient concentration without human intervention. This repository shows my part of the work, the single nutrient dispenser, the peristaltic pump holder and the integrated master assembly.
 
+![The built prototype dosing a reservoir](media/prototype_photo.jpg)
+
 ![Master assembly](renders/iso_MasterAssembly.png)
 
 ## Working prototype
@@ -94,6 +96,14 @@ Printed parts (PLA) are in `cad/print_files/`. The assembly also uses these purc
 ## Full design report
 
 [`report/Design_Report_redacted.pdf`](report/Design_Report_redacted.pdf) is the complete 31 page report: overall description, a description of every printed part with size, quantity, mass and drawing number, the mass table (92.8 g total for all designed parts), the master and dispenser exploded views, and 19 working drawings. Names and student numbers were removed, so some owner fields are blank. Pages are images, so the text is not searchable.
+
+## What I learned and what I would change
+
+- **Test earlier with real numbers.** The dosing model and the part masses started from estimated inputs. Building the prototype and running real dosing cycles showed how much the model depends on calibration, so next time I would measure the dose per capsule and the probe response before sizing anything.
+- **Iterate on the small features.** The spindexer and dispenser holes needed several size variations to get one capsule to drop reliably without jamming, which is why the dosing model compares ten candidate hole sizes and sweeps wall thickness. I would print a hole size test strip on day one.
+- **Design for removal of material, not just fit.** The mass reduction work on the base, top, pump holder and spindexer saved weight and print time without changing the functional features. I would set a mass budget per part at the start instead of trimming at the end.
+- **Keep the control logic simple and safe.** The firmware only doses when a reading is out of band, stops every actuator on an emergency stop and enforces a level limit. With more time I would add a logged history of pH and TDS so the control loop could be tuned from data.
+- **Document as you go.** Keeping the drawings, the model and the code in step with the CAD took the most coordination on a six person team, so a shared naming scheme and a single assembly file would have saved time.
 
 ## Tools
 
